@@ -1,0 +1,40 @@
+{% extends "main/base.html" %}
+
+{% block title %}Record Page{% endblock %}
+
+{% block content %}
+<h1>Customer Record:</h1>
+
+<div class="card">
+    <div class="card-header">
+        <strong>{{ customer_record.first_name }} {{ customer_record.last_name }}</strong> 
+        <span class="text-muted float-end">ID: {{ customer_record.id }}</span>
+    </div>
+    <div class="card-body">
+        <h5 class="card-title">Contact Information</h5>
+        <p class="card-text">
+            <strong>Email:</strong> {{ customer_record.email }}<br>
+            <strong>Phone:</strong> {{ customer_record.phone }}
+        </p>
+        
+        <hr>
+        
+        <h5 class="card-title">Address</h5>
+        <p class="card-text">
+            {{ customer_record.address }}<br>
+            {{ customer_record.city }}, {{ customer_record.state }} {{ customer_record.zipcode }}
+        </p>
+
+        <hr>
+
+        <p class="card-text">
+            <small class="text-muted">Created At: {{ customer_record.created_at }}</small>
+        </p>
+
+        <a href="{% url 'update' customer_record.id%}" class="btn btn-success">Edit</a>
+        <a href="{% url 'delete' customer_record.id %}" class="btn btn-danger">Delete</a>
+    </div>
+</div>
+<a href="{% url 'home' %}" class="btn btn-secondary m-2">Back</a>
+
+{% endblock %}
